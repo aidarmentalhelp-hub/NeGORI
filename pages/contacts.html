@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шарафутдинов Айдар Раилевич | Врач-психиатр, психотерапевт</title>
+    
+    <!-- Фавиконки -->
+    <link rel="icon" type="image/png" href="../assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="НЕГОРИ" />
+    <link rel="manifest" href="../assets/favicon/site.webmanifest" />
+    
+    <style>
+        /* Reset и базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #333333;
+            --accent-color: #666666;
+            --text-color: #000000;
+            --dark-bg: #000000;
+            --light-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --white: #ffffff;
+            --black: #000000;
+            --transition: all 0.3s ease;
+        }
+
+        /* Подключение шрифтов */
+        @font-face {
+            font-family: 'NG';
+            src: url('../assets/fonts/NG.woff2') format('woff2'),
+                 url('../assets/fonts/NG.woff') format('woff'),
+                 url('../assets/fonts/NG.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Zag';
+            src: url('../assets/fonts/Zag.woff2') format('woff2'),
+                 url('../assets/fonts/Zag.woff') format('woff'),
+                 url('../assets/fonts/Zag.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Tekst';
+            src: url('../assets/fonts/Tekst.woff2') format('woff2'),
+                 url('../assets/fonts/Tekst.woff') format('woff'),
+                 url('../assets/fonts/Tekst.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body {
+            font-family: 'Tekst', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            font-size: 16px;
+            font-weight: 400;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .logo-ng {
+            font-family: 'NG', sans-serif;
+            font-size: 2.2rem;
+            font-weight: normal;
+        }
+
+        /* Хедер */
+        .tilda-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary-color);
+            margin-right: auto;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-right: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: 'Tekst', sans-serif;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1002;
+            color: var(--primary-color);
+        }
+
+        /* Основной контент */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px 40px;
+        }
+
+        .about-article {
+            background: transparent;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .about-article h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-family: 'Zag', sans-serif;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-weight: 500;
+        }
+
+        .about-article h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 2.5rem 0 1rem;
+            font-family: 'Zag', sans-serif;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .about-article h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 1px;
+            background: var(--primary-color);
+        }
+
+        .about-article h3 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin: 1.5rem 0 0.5rem;
+            font-family: 'Zag', sans-serif;
+            font-weight: 500;
+        }
+
+        .about-article p {
+            margin-bottom: 1.2rem;
+            color: var(--text-color);
+            font-family: 'Tekst', sans-serif;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .about-article ul, .about-article ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .about-article li {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .about-article strong {
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        /* Стили для блоков с угловыми линиями */
+        .content-block {
+            position: relative;
+            padding: 2rem 0;
+            margin: 2rem 0;
+            transform: translateZ(0); /* Аппаратное ускорение для плавности */
+        }
+
+        .content-block:before, .content-block:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease-out; /* Плавное увеличение */
+        }
+
+        .content-block:before {
+            top: 0;
+            left: 0;
+            border-top: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+            transform-origin: top left;
+        }
+
+        .content-block:after {
+            bottom: 0;
+            right: 0;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            transform-origin: bottom right;
+        }
+
+        /* Стили для двухколоночного блока */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .two-columns.with-divider {
+            position: relative;
+        }
+
+        .two-columns.with-divider:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: var(--border-color);
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Стили для фото */
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .profile-photo {
+            max-width: 100%;
+            height: auto;
+            border: none;
+        }
+
+        /* Стили для информации о себе */
+        .name-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: 'Zag', sans-serif;
+            line-height: 1.2;
+        }
+
+        .specialty {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-family: 'Tekst', sans-serif;
+        }
+
+        .experience {
+            font-size: 1rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .methods-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .methods-list li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .methods-list li:before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Стили для анимированных плиток */
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tile {
+            position: relative;
+            background: white;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            padding-bottom: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .tile.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tile-circle-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-top: 2rem;
+            z-index: 2;
+        }
+
+        .tile-circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .tile-circle-back {
+            background: #000000;
+            z-index: 1;
+        }
+
+        .tile-circle-front {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 2;
+        }
+
+        /* Анимация ферромагнитной жидкости */
+        .ferro-fluid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #000000, #333333, #000000);
+            z-index: 1;
+            animation: ferroFluid 4s ease-in-out infinite;
+            filter: blur(1px);
+        }
+
+        .ferro-fluid:before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                       radial-gradient(circle at 70% 70%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                       radial-gradient(circle at 50% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            border-radius: 50%;
+            animation: ferroShimmer 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes ferroFluid {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                border-radius: 50% 40% 60% 50%;
+            }
+            25% {
+                transform: scale(1.02) rotate(90deg);
+                border-radius: 60% 50% 40% 60%;
+            }
+            50% {
+                transform: scale(1.05) rotate(180deg);
+                border-radius: 40% 60% 50% 40%;
+            }
+            75% {
+                transform: scale(1.02) rotate(270deg);
+                border-radius: 50% 40% 60% 50%;
+            }
+        }
+
+        @keyframes ferroShimmer {
+            0% {
+                transform: rotate(0deg);
+                opacity: 0.3;
+            }
+            100% {
+                transform: rotate(180deg);
+                opacity: 0.7;
+            }
+        }
+
+        .tile-title {
+            font-size: 1.1rem;
+            color: #000;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 1rem;
+            z-index: 2;
+            padding: 0 0.5rem;
+            font-family: 'Zag', sans-serif;
+        }
+
+        .border-line {
+            position: absolute;
+            background: #000000;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .tile.animated .border-line {
+            opacity: 1;
+        }
+
+        .border-top {
+            top: 0;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            animation: slideRight 1s ease 0.2s forwards;
+        }
+
+        .border-right {
+            top: 15px;
+            right: 0;
+            width: 2px;
+            height: 0;
+            animation: slideDown 1s ease 0.4s forwards;
+        }
+
+        .border-bottom {
+            bottom: 0;
+            right: 15px;
+            width: 0;
+            height: 2px;
+            animation: slideLeft 1s ease 0.6s forwards;
+        }
+
+        .border-left {
+            bottom: 15px;
+            left: 0;
+            width: 2px;
+            height: 0;
+            animation: slideUp 1s ease 0.8s forwards;
+        }
+
+        .corner {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            z-index: 3;
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+            border-top: 2px solid #000;
+            border-right: 2px solid #000;
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            border-bottom: 2px solid #000;
+            border-right: 2px solid #000;
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+            border-bottom: 2px solid #000;
+            border-left: 2px solid #000;
+        }
+
+        @keyframes slideRight {
+            from { 
+                width: 0; 
+                left: 15px;
+            }
+            to { 
+                width: calc(100% - 30px); 
+                left: 15px;
+            }
+        }
+
+        @keyframes slideDown {
+            from { 
+                height: 0; 
+                top: 15px;
+            }
+            to { 
+                height: calc(100% - 30px); 
+                top: 15px;
+            }
+        }
+
+        @keyframes slideLeft {
+            from { 
+                width: 0; 
+                right: 15px;
+            }
+            to { 
+                width: calc(100% - 30px); 
+                right: 15px;
+            }
+        }
+
+        @keyframes slideUp {
+            from { 
+                height: 0; 
+                bottom: 15px;
+            }
+            to { 
+                height: calc(100% - 30px); 
+                bottom: 15px;
+            }
+        }
+
+        .tile.animated:nth-child(1) .border-top { animation-delay: 0.1s; }
+        .tile.animated:nth-child(1) .border-right { animation-delay: 0.2s; }
+        .tile.animated:nth-child(1) .border-bottom { animation-delay: 0.3s; }
+        .tile.animated:nth-child(1) .border-left { animation-delay: 0.4s; }
+
+        .tile.animated:nth-child(2) .border-top { animation-delay: 0.2s; }
+        .tile.animated:nth-child(2) .border-right { animation-delay: 0.3s; }
+        .tile.animated:nth-child(2) .border-bottom { animation-delay: 0.4s; }
+        .tile.animated:nth-child(2) .border-left { animation-delay: 0.5s; }
+
+        .tile.animated:nth-child(3) .border-top { animation-delay: 0.3s; }
+        .tile.animated:nth-child(3) .border-right { animation-delay: 0.4s; }
+        .tile.animated:nth-child(3) .border-bottom { animation-delay: 0.5s; }
+        .tile.animated:nth-child(3) .border-left { animation-delay: 0.6s; }
+
+        .tile.animated:nth-child(4) .border-top { animation-delay: 0.4s; }
+        .tile.animated:nth-child(4) .border-right { animation-delay: 0.5s; }
+        .tile.animated:nth-child(4) .border-bottom { animation-delay: 0.6s; }
+        .tile.animated:nth-child(4) .border-left { animation-delay: 0.7s; }
+
+        .tile.animated:nth-child(5) .border-top { animation-delay: 0.5s; }
+        .tile.animated:nth-child(5) .border-right { animation-delay: 0.6s; }
+        .tile.animated:nth-child(5) .border-bottom { animation-delay: 0.7s; }
+        .tile.animated:nth-child(5) .border-left { animation-delay: 0.8s; }
+
+        .tile.animated:nth-child(6) .border-top { animation-delay: 0.6s; }
+        .tile.animated:nth-child(6) .border-right { animation-delay: 0.7s; }
+        .tile.animated:nth-child(6) .border-bottom { animation-delay: 0.8s; }
+        .tile.animated:nth-child(6) .border-left { animation-delay: 0.9s; }
+
+        .tile.animated:nth-child(7) .border-top { animation-delay: 0.7s; }
+        .tile.animated:nth-child(7) .border-right { animation-delay: 0.8s; }
+        .tile.animated:nth-child(7) .border-bottom { animation-delay: 0.9s; }
+        .tile.animated:nth-child(7) .border-left { animation-delay: 1.0s; }
+
+        .tile.animated:nth-child(8) .border-top { animation-delay: 0.8s; }
+        .tile.animated:nth-child(8) .border-right { animation-delay: 0.9s; }
+        .tile.animated:nth-child(8) .border-bottom { animation-delay: 1.0s; }
+        .tile.animated:nth-child(8) .border-left { animation-delay: 1.1s; }
+
+        /* Стили для истории работы и образования */
+        .history-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .history-year {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .history-organization {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .history-details {
+            color: var(--accent-color);
+            font-size: 0.95rem;
+        }
+
+        /* Стили для виджета ProDoctorov */
+        .widget-section {
+            margin: 2rem 0;
+        }
+
+        .widget-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Черно-белый стиль для виджета ProDoctorov */
+        .pd_widget_footer {
+            filter: grayscale(100%) contrast(120%);
+            background: #ffffff !important;
+            border: 1px solid #e0e0e0 !important;
+            padding: 15px !important;
+            margin: 20px 0 !important;
+        }
+
+        .pd_widget_footer * {
+            color: #000000 !important;
+            background: transparent !important;
+        }
+
+        .pd_doctor_name {
+            color: #000000 !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+        }
+
+        .pd_doctor_name:hover {
+            color: #333333 !important;
+        }
+
+        .pd_logo {
+            filter: grayscale(100%) brightness(0%);
+        }
+
+        .pd_powered_by {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .pd_powered_by a {
+            text-decoration: none !important;
+        }
+
+        /* Стили для контактов */
+        .contacts-section {
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .contact-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .contact-info h4 {
+            margin-bottom: 0.3rem;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .contact-info a, .contact-info p {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Стили для блока контактов в две колонки */
+        .contacts-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 1.5rem;
+        }
+
+        .contacts-two-columns.with-divider {
+            position: relative;
+        }
+
+        .contacts-two-columns.with-divider:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: var(--border-color);
+        }
+
+        .contact-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-column h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-family: 'Zag', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .contact-details a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--white);
+            z-index: 1001;
+            padding: 2rem;
+            overflow-y: auto;
+            flex-direction: column;
+            gap: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Tekst', sans-serif;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Футер */
+        .tilda-footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-family: 'Zag', sans-serif;
+            font-weight: 500;
+        }
+
+        .footer-section p {
+            color: #cccccc;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-nav a {
+            color: #cccccc;
+            text-decoration: none;
+            font-family: 'Tekst', sans-serif;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-nav a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #cccccc;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .tiles-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .header-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .about-content {
+                padding: 70px 15px 30px;
+            }
+            
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .two-columns.with-divider:before {
+                display: none;
+            }
+            
+            .contacts-two-columns {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contacts-two-columns.with-divider:before {
+                display: none;
+            }
+            
+            .name-title {
+                font-size: 1.8rem;
+            }
+            
+            .tiles-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 15px;
+            }
+            
+            .about-content {
+                padding: 60px 15px 20px;
+            }
+            
+            .about-article h1 {
+                font-size: 1.7rem;
+            }
+            
+            .about-article h2 {
+                font-size: 1.3rem;
+            }
+            
+            .footer-content {
+                padding: 0 15px;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .tiles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .tile {
+                min-height: 250px;
+            }
+            
+            .tile-circle-container {
+                width: 120px;
+                height: 120px;
+                margin-top: 1.5rem;
+            }
+            
+            .tile-title {
+                font-size: 1rem;
+            }
+
+            .pd_widget_footer {
+                padding: 10px !important;
+            }
+
+            .contact-icon {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-content {
+                padding: 50px 10px 15px;
+            }
+            
+            .content-block {
+                padding: 1.5rem 0;
+                margin: 1.5rem 0;
+            }
+            
+            .name-title {
+                font-size: 1.6rem;
+            }
+            
+            .tiles-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-icon {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер -->
+    <header class="tilda-header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-ng">НЕ ГОРИ</span>
+            </a>
+            
+            <nav class="header-nav">
+                <a href="quick-help.html" class="nav-link">Быстрая помощь</a>
+                <a href="daily.html" class="nav-link">Ежедневные практики</a>
+                <a href="materials.html" class="nav-link">Материалы</a>
+                <a href="tests.html" class="nav-link">Тесты</a>
+                <a href="contacts.html" class="nav-link active">Контакты</a>
+            </nav>
+            
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu">
+        <a href="quick-help.html" class="mobile-nav-link">Быстрая помощь</a>
+        <a href="daily.html" class="mobile-nav-link">Ежедневные практики</a>
+        <a href="materials.html" class="mobile-nav-link">Материалы</a>
+        <a href="tests.html" class="mobile-nav-link">Тесты</a>
+        <a href="contacts.html" class="mobile-nav-link">Обо мне</a>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="about-content">
+        <article class="about-article">
+            <!-- Первый блок: фото и основная информация -->
+            <div class="content-block">
+                <div class="two-columns">
+
+                    <div class="column photo-container">
+                        <img src="../assets/images/photo.jpg" alt="Шарафутдинов Айдар Раилевич" class="profile-photo">
+                    </div>
+
+                    <div class="column">
+                        <h1 class="name-title">Шарафутдинов Айдар Раилевич</h1>
+                        <p class="specialty"> КПТ/ACT терапевт</p>
+                        <p class="experience">Стаж работы: 9 лет</p>
+                        
+                        <h3>О сайте</h3>
+                        
+                        <p> Как и любой медицинский работник, я не понаслышке знаю, что такое профессиональное выгорание. Многие мои друзья и коллеги проходили через это состояние: кто-то справлялся, кто-то уходил из медицины, а кто-то сталкивался с депрессией.</p>
+                        <p>Поэтому я создал этот сайт и продолжаю его развивать — чтобы сделать полезный ресурс для профилактики выгорания. Возможно, время, проведенное за созданием этих страниц, стало и моей личной профилактикой.</p>
+                        <p>Надеюсь, что материалы сайта будут вам полезны и помогут справиться с трудным состоянием. Помните: вы не одиноки в этой борьбе.</p>
+                        <p>P.S.Буду рад обратной связи</p>
+                                     
+                             
+                        </ul>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+
+            <!-- Третий блок: с чем я работаю -->
+            <div class="content-block">
+                <h2>С чем я работаю</h2>
+                <p>Специализируюсь на психотерапии различных психических состояний и расстройств. В работе ориентируюсь на индивидуальные потребности каждого пациента и достижение устойчивых результатов.</p>
+                
+                <div class="tiles-grid">
+                    <!-- Плитка 1: Депрессия -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/depression.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Депрессия</div>
+                    </div>
+
+                    <!-- Плитка 2: Тревога -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/anxiety.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Тревога</div>
+                    </div>
+
+                    <!-- Плитка 3: Фобии -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/phobias.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Фобии</div>
+                    </div>
+
+                    <!-- Плитка 4: Нарушение сна -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/sleep.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Нарушение сна</div>
+                    </div>
+
+                    <!-- Плитка 5: Панические атаки -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/panic.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Панические атаки</div>
+                    </div>
+
+                    <!-- Плитка 6: Выгорание -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/burnout.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Выгорание</div>
+                    </div>
+
+                    <!-- Плитка 7: Проблемы в отношениях -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/relationships.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Проблемы в отношениях</div>
+                    </div>
+
+                    <!-- Плитка 8: Хроническая боль -->
+                    <div class="tile">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="border-line border-top"></div>
+                        <div class="border-line border-right"></div>
+                        <div class="border-line border-bottom"></div>
+                        <div class="border-line border-left"></div>
+                        <div class="tile-circle-container">
+                            <div class="tile-circle tile-circle-back">
+                                <div class="ferro-fluid"></div>
+                            </div>
+                            <div class="tile-circle tile-circle-front" style="background-image: url('../assets/images/conditions/pain.jpg')"></div>
+                        </div>
+                        <div class="tile-title">Хроническая боль</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Четвертый блок: о методах работы -->
+            <div class="content-block">
+                <h2>Методы в которых я работаю</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Когнитивно-поведенческая терапия (КПТ)</h3>
+                        <p>Научно обоснованный подход, направленный на изменение негативных паттернов мышления и поведения. Помогает выявлять и корректировать автоматические мысли, искажающие восприятие реальности.</p>
+                    </div>
+                    
+                    <div class="column">
+                        <h3>Терапия принятия и ответственности (ACT)</h3>
+                        <p>Современный подход, фокусирующийся на принятии внутреннего опыта и совершении действий в соответствии с личными ценностями. Помогает развить психологическую гибкость.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пятый блок: образование и опыт работы -->
+            <div class="content-block">
+                <div class="two-columns with-divider">
+                    <div class="column">
+                        <h2>Образование</h2>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2016</div>
+                            <div class="history-organization">Оренбургский государственный медицинский университет</div>
+                            <div class="history-details">Лечебное дело, базовое образование</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2017</div>
+                            <div class="history-organization">Оренбургский государственный медицинский университет</div>
+                            <div class="history-details">Психиатрия, интернатура</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2018</div>
+                            <div class="history-organization">Башкирский государственный медицинский университет</div>
+                            <div class="history-details">Психотерапия, циклы переподготовки</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2021</div>
+                            <div class="history-organization">Башкирский государственный медицинский университет</div>
+                            <div class="history-details">Психиатрия-наркология, циклы переподготовки</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2022</div>
+                            <div class="history-organization">РМАНПО</div>
+                            <div class="history-details">Психиатрия, повышение квалификации</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2022</div>
+                            <div class="history-organization">Башкирский государственный медицинский университет</div>
+                            <div class="history-details">Организация здравоохранения, повышение квалификации</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2024</div>
+                            <div class="history-organization">РМАНПО</div>
+                            <div class="history-details">Психотерапия, повышение квалификации</div>
+                        </div>
+                    </div>
+                    
+                    <div class="column">
+                        <h2>Опыт работы</h2>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2017-2022</div>
+                            <div class="history-organization">Республиканский клинический психотерапевтический центр</div>
+                            <div class="history-details">Врач-психиатр, психотерапевт</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2021-2023</div>
+                            <div class="history-organization">Клиника Эксперт Уфа</div>
+                            <div class="history-details">Врач-психотерапевт</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2022-2023</div>
+                            <div class="history-organization">Республиканский клинический психотерапевтический центр</div>
+                            <div class="history-details">Заведующий отделением</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2023-2025</div>
+                            <div class="history-organization">ЦКПБ имени Ф.А. Усольцева</div>
+                            <div class="history-details">Заведующий КДО, врач-психиатр, психотерапевт</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-year">2025-н.в.</div>
+                            <div class="history-organization">МЦ Меги</div>
+                            <div class="history-details">Врач-психотерапевт</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Шестой блок: виджет ProDoctorov -->
+            <div class="content-block widget-section">
+                <h2>Отзывы</h2>
+                <div class="widget-container">
+                    <!-- Виджет ProDoctorov -->
+                    <div id="pd_widget_footerd762201" class="pd_widget_footer" data-doctor="762201">
+                        <div class="pd_left">
+                            <a target="_blank" class="pd_doctor_name" href="https://prodoctorov.ru/ufa/vrach/762201-sharafutdinov/">Шарафутдинов Айдар Раилевич</a>
+                        </div>
+                        <div class="pd_middle">
+                            <div id="pd_widget_footer_content_middled762201"></div>
+                        </div>
+                        <div class="pd_right">
+                            <div id="pd_widget_footer_content_rightd762201"></div>
+                        </div>
+                    </div>
+                    <div class="pd_powered_by">
+                        <a target="_blank" href="https://prodoctorov.ru/"><img class='pd_logo' src="https://prodoctorov.ru/static/_v1/pd/logos/logo-pd-widget.png"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Седьмой блок: контакты -->
+            <div class="content-block contacts-section">
+                <h2>Контакты</h2>
+                
+                <div class="contacts-two-columns with-divider">
+                    <!-- Левая колонка: Очный прием -->
+                    <div class="contact-column">
+                        <h3>Очный прием</h3>
+                        <div class="contact-details">
+                            <p><strong>Место приема:</strong> Клиника "Меги"</p>
+                            <p><strong>Адрес:</strong> ул. 50 лет СССР, 30/1</p>
+                            <p><strong>Телефон для записи:</strong> <a href="tel:+73472163333">+7 (347) 216-33-33</a></p>
+                            <p><strong>Сайт клиники:</strong> <a href="https://megi.clinic/doctor/sharafutdinov_aydar_railevich_3090/" target="_blank">megi.clinic</a></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Правая колонка: Связь со мной -->
+<div class="contact-column">
+    <h3>Связь со мной</h3>
+    <div class="contact-details">
+        <div class="contact-item">
+            <div class="contact-icon">
+                <a href="https://wa.me/79068400712" target="_blank">
+                    <img src="../assets/icons/whatsapp.svg" alt="WhatsApp">
+                </a>
+            </div>
+            <div class="contact-info">
+                   <a href="https://wa.me/79068400712" target="_blank"></a>
+            </div>
+        
+        
+        
+            <div class="contact-icon">
+                <a href="https://t.me/ChiefmacD" target="_blank">
+                    <img src="../assets/icons/telegram.svg" alt="Telegram">
+                </a>
+            </div>
+            <div class="contact-info">
+                
+                <a href="https://t.me/ChiefmacD" target="_blank"></a>
+            </div>
+        
+        
+       
+            <div class="contact-icon">
+                <a href="mailto:aidarmentalhelp@gmail.com">
+                    <img src="../assets/icons/mail.svg" alt="Email">
+                </a>
+            </div>
+            <div class="contact-info">
+                
+                <a href="mailto:aidarmentalhelp@gmail.com"></a>
+            </div>
+        </div>
+    </div>
+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+        <!-- Футер -->
+    <footer class="tilda-footer">
+        <div class="footer-content">
+            <div class="footer-section fade-in-element">
+                <h3>НЕ ГОРИ</h3>
+                <p>Платформа для профилактики профессионального выгорания и поддержания ментального здоровья</p>
+            </div>
+            
+            <div class="footer-section fade-in-element">
+                <h3>Разделы</h3>
+                <nav class="footer-nav">
+                    <a href="pages/quick-help.html">Быстрая помощь</a>
+                    <a href="pages/daily.html">Методики</a>
+                    <a href="pages/materials.html">Материалы</a>
+                    <a href="pages/tests.html">Тесты</a>
+                    <a href="contacts.html" class="nav-link"> Контакты</a>
+                </nav>
+            </div>
+            
+            <div class="footer-section fade-in-element">
+                <h3>Прочее</h3>
+                <nav class="footer-nav">
+                    <a href="#privacy">Политика конфиденциальности</a>
+                    <a href="#terms">Условия использования</a>
+                </nav>
+            </div>
+        </div>
+            
+        
+        <div class="footer-bottom fade-in-element">
+            <p>&copy; 2025 НЕ ГОРИ. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                this.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+            });
+            
+            // Закрытие меню при клике на ссылку
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuBtn.textContent = '☰';
+                });
+            });
+            
+            // Расчет стажа работы
+            function calculateExperience() {
+                const startDate = new Date(2017, 11, 1); // Декабрь 2017
+                const currentDate = new Date();
+                const diffTime = Math.abs(currentDate - startDate);
+                const diffYears = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 365.25));
+                
+                const experienceElement = document.querySelector('.experience');
+                if (experienceElement) {
+                    experienceElement.textContent = `Стаж работы: ${diffYears} лет`;
+                }
+            }
+            
+            calculateExperience();
+            
+            // Анимация плиток при появлении в поле зрения
+            function animateTilesOnScroll() {
+                const tiles = document.querySelectorAll('.tile');
+                const windowHeight = window.innerHeight;
+                
+                tiles.forEach(tile => {
+                    const tilePosition = tile.getBoundingClientRect().top;
+                    
+                    if (tilePosition < windowHeight - 100 && !tile.classList.contains('animated')) {
+                        tile.classList.add('animated');
+                    }
+                });
+            }
+            
+            // Инициализация анимации плиток
+            window.addEventListener('scroll', animateTilesOnScroll);
+            window.addEventListener('load', animateTilesOnScroll);
+            animateTilesOnScroll(); // Проверка при загрузке
+            
+            // Перезапуск анимации плиток при клике
+            const tiles = document.querySelectorAll('.tile');
+            
+            tiles.forEach(tile => {
+                tile.addEventListener('click', function() {
+                    const lines = this.querySelectorAll('.border-line');
+                    
+                    lines.forEach(line => {
+                        line.style.animation = 'none';
+                        void line.offsetHeight;
+                        line.style.animation = null;
+                    });
+                });
+            });
+        });
+    </script>
+
+    <!-- Скрипт виджета ProDoctorov -->
+    <script src="https://prodoctorov.ru/static/js/widget_footer.js?v8"></script>
+</body>
+</html>
